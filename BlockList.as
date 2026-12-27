@@ -44,14 +44,14 @@ class BlockType
     string Name;
     string DisplayName;
     bool Custom;
-    bool Terrain;
+    bool Listed;
     BlockRef@[] Blocks;
 
-    BlockType(const string &in name, bool terrain)
+    BlockType(const string &in name, CGameCtnBlockInfo@ model)
     {
         Name = name;
-        Terrain = terrain;
         Custom = name.EndsWith(CustomSuffix);
+        Listed = !IsTerrain(model) && (Custom || !IsClip(model));
         DisplayName = WithoutSuffix(WithoutSuffix(name, CustomSuffix), FileSuffix);
     }
 }
@@ -124,6 +124,12 @@ bool IsTerrain(CGameCtnBlockInfo@ model)
         || cast<CGameCtnBlockInfoTransition>(model) !is null;
 }
 
+// The game creates clips to join blocks and always refuses to delete them. Each attempt freezes the editor.
+bool IsClip(CGameCtnBlockInfo@ model)
+{
+    return cast<CGameCtnBlockInfoClip>(model) !is null;
+}
+
 void UpdateList()
 {
     if (g_listDirty || BlockCount() != g_lastCount) ReadBlocks();
@@ -161,13 +167,13 @@ void ReadBlocks()
         BlockType@ type;
         string name = NameOf(block);
         if (!typesByName.Get(name, @type)) {
-            @type = BlockType(name, IsTerrain(block.BlockInfo));
+            @type = BlockType(name, block.BlockInfo);
             typesByName.Set(name, @type);
-            if (!type.Terrain) g_types.InsertLast(type);
+            if (type.Listed) g_types.InsertLast(type);
         }
 
-        if (type.Terrain) g_unlistedBlocks++;
-        else type.Blocks.InsertLast(BlockRef(block, name));
+        if (type.Listed) type.Blocks.InsertLast(BlockRef(block, name));
+        else g_unlistedBlocks++;
     }
 }
 

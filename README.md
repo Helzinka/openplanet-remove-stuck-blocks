@@ -24,7 +24,7 @@ Show: (•) All  ( ) Custom  ( ) Game
 
 On Trackmania, your account needs access to the advanced map editor.
 
-Version 1.2.0 was tested in game on ManiaPlanet 4. It has not been tested on Trackmania yet.
+Version 1.2.1 was tested in game on ManiaPlanet 4. It has not been tested on Trackmania yet.
 
 ## Usage
 
@@ -41,9 +41,9 @@ Version 1.2.0 was tested in game on ManiaPlanet 4. It has not been tested on Tra
 - When the game refuses to delete a block, the plugin clears its whole grid square. Other blocks on that square can be
   deleted too.
 - Items placed on a deleted block are deleted with it.
-- The game may still refuse to delete some blocks, such as road clips (`StadiumRoadMainClip`). Trying to delete many
-  of them at once can slow the game down for a moment.
-- Terrain and free blocks are not listed.
+- The game may still refuse to delete some blocks.
+- Terrain and free blocks are not listed, nor are clips: the game creates them to join blocks (`StadiumRoadMainClip`) and
+  refuses to delete them.
 - Types with more than 200 blocks are hidden. You can change this limit in the plugin settings.
 - Targeted blocks are highlighted on Trackmania only.
 

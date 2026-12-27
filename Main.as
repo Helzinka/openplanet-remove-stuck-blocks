@@ -35,7 +35,7 @@ void RenderInterface()
         RenderToolbar();
         if (!g_deleting) UpdateList();
         UI::TextWrapped("\\$9fd" + (g_status == "" ? g_summary : g_status));
-        AddTooltip("Hidden blocks: terrain, free blocks, types with more than " + S_MaxPerType + " blocks (see settings)\nand blocks excluded by the \"Show\" choice.");
+        AddTooltip("Hidden blocks: terrain, free blocks, clips, types with more than " + S_MaxPerType + " blocks (see settings)\nand blocks excluded by the \"Show\" choice.");
         UI::Separator();
         RenderRows();
         UI::EndDisabled();
