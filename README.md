@@ -3,15 +3,7 @@
 An [Openplanet](https://openplanet.dev) plugin for ManiaPlanet 4 and Trackmania (2020). It lists the blocks of the map
 you are editing and deletes the ones the eraser cannot reach.
 
-```
-Search [__________] [Clear]
-Show: (•) All  ( ) Custom  ( ) Game
-[Refresh] [Undo]
-12 block types, 85 blocks (1204 hidden)
-------------------------------------------------
-[+ 9] [Delete all]   clipRemove3      x9
-[Target] [Delete]    StadiumBase      <31, 9, 32>
-```
+![The Remove Stuck Blocks window next to custom blocks in the ManiaPlanet map editor](images/screenshot.webp)
 
 ## Installation
 
